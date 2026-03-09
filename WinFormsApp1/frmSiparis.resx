@@ -336,7 +336,7 @@
         QmCC
 </value>
   </data>
-  <data name="btnMakarana.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="btnMakarana6.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAKwAAABYCAYAAABoMhzXAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
         vAAADrwBlbxySQAAOfhJREFUeF7tnXebHcW57fkG9z73Xp9jozSj0YxyQBJJNhiHg4k2xuAAtsHHNkLG
@@ -589,7 +589,7 @@
         WSgoyUR+UQYChWkRRXQBSqcykJefgfwCWti8LHa6ivD/AWtBhYh6cr8jAAAAAElFTkSuQmCC
 </value>
   </data>
-  <data name="btnCorba.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="btnCorba8.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAKkAAABUCAYAAAD52RfoAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
         vAAADrwBlbxySQAAI8xJREFUeF7tnQnYJVV557/eF7ppsGl2ZCeIsguCLE00AUQEMQTMjMMyimiUxbjh
@@ -748,7 +748,7 @@
         qkry1p58AAAAAElFTkSuQmCC
 </value>
   </data>
-  <data name="btnSalata.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="btnSalata7.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAKkAAABUCAYAAAD52RfoAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
         vAAADrwBlbxySQAAOgZJREFUeF7tnQd4VFXexkPqzCQzkx7SCB0pVlYQdVXUte2ubXXX1V1dvxUpgZBe
@@ -1002,7 +1002,7 @@
         SUVORK5CYII=
 </value>
   </data>
-  <data name="btnİcecekler.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="btnİcecekler4.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAKoAAABWCAYAAABfJg3gAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
         vAAADrwBlbxySQAAKDpJREFUeF7tnQmAHVWZ70MQCHsQWcVEJCSA7Dso7o46T515PldkUdnUGQVlYEad
@@ -1180,7 +1180,7 @@
         AAAAAElFTkSuQmCC
 </value>
   </data>
-  <data name="btnFastFood.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="btnFastFood1.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAKkAAABYCAYAAACOG9eTAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
         vAAADrwBlbxySQAASDtJREFUeF7tfQeAnGW59ab3AiSEXkU6AQWuICqigqDC9cIFFbEBoiKI5RdEERUR
@@ -1494,7 +1494,7 @@
         k4PckLg+aZgwOQs5RPaHjMkTp2Lm+Mn4/2j6nGsHThOTAAAAAElFTkSuQmCC
 </value>
   </data>
-  <data name="btnTatlilar.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="btnTatlilar5.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAKkAAABXCAYAAAB/TWVGAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
         vAAADrwBlbxySQAAK9dJREFUeF7tfQd4HcW5tlxwLxSb5twQ4IZmY2pCfpKQ5CbhJhcCPCH5kz8FCOlA

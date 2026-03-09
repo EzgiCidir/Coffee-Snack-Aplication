@@ -38,7 +38,7 @@ namespace WinFormsApp1
             }
             else
             {
-                MessageBox.Show("pardonnnnn Şifreniz Yanlış?", "Uyarı !!!!", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                MessageBox.Show(" Şifreniz Yanlış?", "Uyarı !!!!", MessageBoxButtons.OK, MessageBoxIcon.Stop);
             }
         }
 

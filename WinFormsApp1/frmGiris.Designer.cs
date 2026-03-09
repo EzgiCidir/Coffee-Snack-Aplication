@@ -92,10 +92,10 @@
             button1.BackgroundImage = (Image)resources.GetObject("button1.BackgroundImage");
             button1.BackgroundImageLayout = ImageLayout.Stretch;
             button1.Cursor = Cursors.Hand;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Location = new Point(517, 33);
+            button1.FlatStyle = FlatStyle.Popup;
+            button1.Location = new Point(505, 15);
             button1.Name = "button1";
-            button1.Size = new Size(250, 185);
+            button1.Size = new Size(271, 206);
             button1.TabIndex = 3;
             button1.UseVisualStyleBackColor = false;
             button1.Click += button1_Click;

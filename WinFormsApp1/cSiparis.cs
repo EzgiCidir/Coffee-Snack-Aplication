@@ -56,7 +56,7 @@ namespace WinFormsApp1
         public void getByOrder(ListView lv, int AdisyonId)
         {
             SqlConnection con = new SqlConnection(gnl.conString);
-            SqlCommand cmd = new SqlCommand("select URUNAD,FIYAT,Satislar.ID,URUNID,satislar.ADET from satislar Inner Join urunler on Satislar.URUNID=Urunler.ID Where ADISYONID=@AdisyonId", con);
+            SqlCommand cmd = new SqlCommand("select URUNAD,FIYAT,satıslar.ID,URUNID,satıslar.ADET from satıslar Inner Join urunler on satıslar.URUNID=Urunler.ID Where ADISYONID=@AdisyonId", con);
             SqlDataReader dr = null;
             cmd.Parameters.Add("@AdisyonId", SqlDbType.Int).Value = AdisyonId;
             try
@@ -89,8 +89,41 @@ namespace WinFormsApp1
                 con.Close();
             }
         }
-            
+
+        //Siparişleri Getir
+        public bool setSaveOrder(cSiparis Bilgiler)
+        {
+            bool sonuc = false;
+
+            SqlConnection con = new SqlConnection(gnl.conString);
+            SqlCommand cmd = new SqlCommand("Insert Into satıslar(ADISYONID,URUNID,ADET,MASAID) values(@AdisyonNo,@UrunId,@Adet,@masaId)", con);
+
+            try
+            {
+                if (con.State == ConnectionState.Closed)
+                {
+                    con.Open();
+                }
+
+                cmd.Parameters.Add("@AdisyonNo", SqlDbType.Int).Value = Bilgiler._adisyonID;
+                cmd.Parameters.Add("@UrunId", SqlDbType.Int).Value = Bilgiler._urunId;
+                cmd.Parameters.Add("@Adet", SqlDbType.Int).Value = Bilgiler._adet;
+                cmd.Parameters.Add("@masaId", SqlDbType.Int).Value = Bilgiler._masaId;
+                sonuc = Convert.ToBoolean(cmd.ExecuteNonQuery());
+            }
+            catch (SqlException ex)
+            {
+                string hata = ex.Message;
+            }
+            finally
+            {
+                con.Dispose();
+                con.Close();
+            }
+
+            return sonuc;
         }
+    }
     }
 
 

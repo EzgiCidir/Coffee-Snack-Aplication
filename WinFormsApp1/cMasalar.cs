@@ -82,7 +82,7 @@ namespace WinFormsApp1
         {
             bool result = false;
             SqlConnection con = new SqlConnection(gnl.conString);
-            SqlCommand cmd = new SqlCommand(" Select durum from Masalar Where Id=@TableId and DURUM=@state", con);
+            SqlCommand cmd = new SqlCommand(" Select durum from Masalar Where Id=@TableId and DURUM=@State", con);
 
             cmd.Parameters.Add("@TableId", SqlDbType.Int).Value = ButtonName;
             cmd.Parameters.Add("@State", SqlDbType.Int).Value = state;
@@ -105,9 +105,25 @@ namespace WinFormsApp1
                 con.Close();
             }
             return result;
-        
-
          }
-    
+        public void setChangeTableState(string ButtonName, int state)
+        {
+            SqlConnection con = new SqlConnection(gnl.conString);
+
+            SqlCommand cmd = new SqlCommand("Update masalar Set DURUM=@Durum where ID=@MasaNo ", con);
+
+            if (con.State == ConnectionState.Closed)
+            {
+                con.Open();
+            }
+
+            string aa = ButtonName;
+            int uzunluk = aa.Length;
+            cmd.Parameters.Add("@Durum", SqlDbType.Int).Value = state;
+            cmd.Parameters.Add("@MasaNo", SqlDbType.Int).Value = aa.Substring(uzunluk - 1, 1);
+            cmd.ExecuteNonQuery();
+            con.Dispose();
+            con.Close();
+        }
     }
 }

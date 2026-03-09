@@ -30,15 +30,15 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmSiparis));
             lblMasaNo = new Label();
-            btnAnaYemek1 = new Button();
+            btnAnaYemek3 = new Button();
             groupBox1 = new GroupBox();
             btnAraSicak2 = new Button();
-            btnMakarana = new Button();
-            btnCorba = new Button();
-            btnSalata = new Button();
-            btnİcecekler = new Button();
-            btnFastFood = new Button();
-            btnTatlilar = new Button();
+            btnMakarana6 = new Button();
+            btnCorba8 = new Button();
+            btnSalata7 = new Button();
+            btnİcecekler4 = new Button();
+            btnFastFood1 = new Button();
+            btnTatlilar5 = new Button();
             groupBox2 = new GroupBox();
             lvMenu = new ListView();
             columnHeader1 = new ColumnHeader();
@@ -48,8 +48,8 @@
             lvSiparisler = new ListView();
             columnHeader7 = new ColumnHeader();
             columnHeader8 = new ColumnHeader();
-            columnHeader9 = new ColumnHeader();
             columnHeader4 = new ColumnHeader();
+            columnHeader9 = new ColumnHeader();
             columnHeader5 = new ColumnHeader();
             columnHeader6 = new ColumnHeader();
             txtAra = new TextBox();
@@ -71,6 +71,12 @@
             btnOdeme = new Button();
             btnSiparis = new Button();
             button1 = new Button();
+            lvYeniEklenenler = new ListView();
+            ColumnHeader10 = new ColumnHeader();
+            columnHeader11 = new ColumnHeader();
+            columnHeader12 = new ColumnHeader();
+            columnHeader13 = new ColumnHeader();
+            columnHeader14 = new ColumnHeader();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             groupBox3.SuspendLayout();
@@ -89,30 +95,30 @@
             lblMasaNo.Text = "MASA 1";
             lblMasaNo.Click += label1_Click;
             // 
-            // btnAnaYemek1
+            // btnAnaYemek3
             // 
-            btnAnaYemek1.BackgroundImage = Properties.Resources.anayemek;
-            btnAnaYemek1.BackgroundImageLayout = ImageLayout.Stretch;
-            btnAnaYemek1.Cursor = Cursors.Hand;
-            btnAnaYemek1.FlatStyle = FlatStyle.Popup;
-            btnAnaYemek1.Location = new Point(6, 22);
-            btnAnaYemek1.Name = "btnAnaYemek1";
-            btnAnaYemek1.Size = new Size(109, 53);
-            btnAnaYemek1.TabIndex = 0;
-            btnAnaYemek1.UseVisualStyleBackColor = true;
-            btnAnaYemek1.Click += btnAnaYemek_Click;
+            btnAnaYemek3.BackgroundImage = Properties.Resources.anayemek;
+            btnAnaYemek3.BackgroundImageLayout = ImageLayout.Stretch;
+            btnAnaYemek3.Cursor = Cursors.Hand;
+            btnAnaYemek3.FlatStyle = FlatStyle.Popup;
+            btnAnaYemek3.Location = new Point(6, 22);
+            btnAnaYemek3.Name = "btnAnaYemek3";
+            btnAnaYemek3.Size = new Size(109, 53);
+            btnAnaYemek3.TabIndex = 0;
+            btnAnaYemek3.UseVisualStyleBackColor = true;
+            btnAnaYemek3.Click += btnAnaYemek3_Click;
             // 
             // groupBox1
             // 
             groupBox1.BackColor = Color.Transparent;
             groupBox1.Controls.Add(btnAraSicak2);
-            groupBox1.Controls.Add(btnMakarana);
-            groupBox1.Controls.Add(btnCorba);
-            groupBox1.Controls.Add(btnSalata);
-            groupBox1.Controls.Add(btnİcecekler);
-            groupBox1.Controls.Add(btnFastFood);
-            groupBox1.Controls.Add(btnTatlilar);
-            groupBox1.Controls.Add(btnAnaYemek1);
+            groupBox1.Controls.Add(btnMakarana6);
+            groupBox1.Controls.Add(btnCorba8);
+            groupBox1.Controls.Add(btnSalata7);
+            groupBox1.Controls.Add(btnİcecekler4);
+            groupBox1.Controls.Add(btnFastFood1);
+            groupBox1.Controls.Add(btnTatlilar5);
+            groupBox1.Controls.Add(btnAnaYemek3);
             groupBox1.Location = new Point(1, 38);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(237, 263);
@@ -131,78 +137,85 @@
             btnAraSicak2.Size = new Size(109, 53);
             btnAraSicak2.TabIndex = 0;
             btnAraSicak2.UseVisualStyleBackColor = true;
+            btnAraSicak2.Click += btnAraSicak2_Click;
             // 
-            // btnMakarana
+            // btnMakarana6
             // 
-            btnMakarana.BackgroundImage = (Image)resources.GetObject("btnMakarana.BackgroundImage");
-            btnMakarana.BackgroundImageLayout = ImageLayout.Stretch;
-            btnMakarana.Cursor = Cursors.Hand;
-            btnMakarana.FlatStyle = FlatStyle.Popup;
-            btnMakarana.Location = new Point(6, 199);
-            btnMakarana.Name = "btnMakarana";
-            btnMakarana.Size = new Size(109, 53);
-            btnMakarana.TabIndex = 0;
-            btnMakarana.UseVisualStyleBackColor = true;
+            btnMakarana6.BackgroundImage = (Image)resources.GetObject("btnMakarana6.BackgroundImage");
+            btnMakarana6.BackgroundImageLayout = ImageLayout.Stretch;
+            btnMakarana6.Cursor = Cursors.Hand;
+            btnMakarana6.FlatStyle = FlatStyle.Popup;
+            btnMakarana6.Location = new Point(6, 199);
+            btnMakarana6.Name = "btnMakarana6";
+            btnMakarana6.Size = new Size(109, 53);
+            btnMakarana6.TabIndex = 0;
+            btnMakarana6.UseVisualStyleBackColor = true;
+            btnMakarana6.Click += btnMakarana6_Click;
             // 
-            // btnCorba
+            // btnCorba8
             // 
-            btnCorba.BackgroundImage = (Image)resources.GetObject("btnCorba.BackgroundImage");
-            btnCorba.BackgroundImageLayout = ImageLayout.Stretch;
-            btnCorba.Cursor = Cursors.Hand;
-            btnCorba.FlatStyle = FlatStyle.Popup;
-            btnCorba.Location = new Point(121, 140);
-            btnCorba.Name = "btnCorba";
-            btnCorba.Size = new Size(109, 53);
-            btnCorba.TabIndex = 0;
-            btnCorba.UseVisualStyleBackColor = true;
+            btnCorba8.BackgroundImage = (Image)resources.GetObject("btnCorba8.BackgroundImage");
+            btnCorba8.BackgroundImageLayout = ImageLayout.Stretch;
+            btnCorba8.Cursor = Cursors.Hand;
+            btnCorba8.FlatStyle = FlatStyle.Popup;
+            btnCorba8.Location = new Point(121, 140);
+            btnCorba8.Name = "btnCorba8";
+            btnCorba8.Size = new Size(109, 53);
+            btnCorba8.TabIndex = 0;
+            btnCorba8.UseVisualStyleBackColor = true;
+            btnCorba8.Click += btnCorba8_Click;
             // 
-            // btnSalata
+            // btnSalata7
             // 
-            btnSalata.BackgroundImage = (Image)resources.GetObject("btnSalata.BackgroundImage");
-            btnSalata.BackgroundImageLayout = ImageLayout.Stretch;
-            btnSalata.Cursor = Cursors.Hand;
-            btnSalata.FlatStyle = FlatStyle.Popup;
-            btnSalata.Location = new Point(121, 81);
-            btnSalata.Name = "btnSalata";
-            btnSalata.Size = new Size(109, 53);
-            btnSalata.TabIndex = 0;
-            btnSalata.UseVisualStyleBackColor = true;
+            btnSalata7.BackgroundImage = (Image)resources.GetObject("btnSalata7.BackgroundImage");
+            btnSalata7.BackgroundImageLayout = ImageLayout.Stretch;
+            btnSalata7.Cursor = Cursors.Hand;
+            btnSalata7.FlatStyle = FlatStyle.Popup;
+            btnSalata7.Location = new Point(121, 81);
+            btnSalata7.Name = "btnSalata7";
+            btnSalata7.Size = new Size(109, 53);
+            btnSalata7.TabIndex = 0;
+            btnSalata7.UseVisualStyleBackColor = true;
+            btnSalata7.Click += btnSalata7_Click;
             // 
-            // btnİcecekler
+            // btnİcecekler4
             // 
-            btnİcecekler.BackgroundImage = (Image)resources.GetObject("btnİcecekler.BackgroundImage");
-            btnİcecekler.BackgroundImageLayout = ImageLayout.Stretch;
-            btnİcecekler.Cursor = Cursors.Hand;
-            btnİcecekler.FlatStyle = FlatStyle.Popup;
-            btnİcecekler.Location = new Point(121, 22);
-            btnİcecekler.Name = "btnİcecekler";
-            btnİcecekler.Size = new Size(109, 53);
-            btnİcecekler.TabIndex = 0;
-            btnİcecekler.UseVisualStyleBackColor = true;
+            btnİcecekler4.BackgroundImage = (Image)resources.GetObject("btnİcecekler4.BackgroundImage");
+            btnİcecekler4.BackgroundImageLayout = ImageLayout.Stretch;
+            btnİcecekler4.Cursor = Cursors.Hand;
+            btnİcecekler4.FlatStyle = FlatStyle.Popup;
+            btnİcecekler4.Location = new Point(121, 22);
+            btnİcecekler4.Name = "btnİcecekler4";
+            btnİcecekler4.Size = new Size(109, 53);
+            btnİcecekler4.TabIndex = 0;
+            btnİcecekler4.UseVisualStyleBackColor = true;
+            btnİcecekler4.Click += btnİcecekler4_Click;
             // 
-            // btnFastFood
+            // btnFastFood1
             // 
-            btnFastFood.BackgroundImage = (Image)resources.GetObject("btnFastFood.BackgroundImage");
-            btnFastFood.BackgroundImageLayout = ImageLayout.Stretch;
-            btnFastFood.Cursor = Cursors.Hand;
-            btnFastFood.FlatStyle = FlatStyle.Popup;
-            btnFastFood.Location = new Point(6, 140);
-            btnFastFood.Name = "btnFastFood";
-            btnFastFood.Size = new Size(109, 53);
-            btnFastFood.TabIndex = 0;
-            btnFastFood.UseVisualStyleBackColor = true;
+            btnFastFood1.BackgroundImage = (Image)resources.GetObject("btnFastFood1.BackgroundImage");
+            btnFastFood1.BackgroundImageLayout = ImageLayout.Stretch;
+            btnFastFood1.Cursor = Cursors.Hand;
+            btnFastFood1.FlatStyle = FlatStyle.Popup;
+            btnFastFood1.Location = new Point(6, 140);
+            btnFastFood1.Name = "btnFastFood1";
+            btnFastFood1.Size = new Size(109, 53);
+            btnFastFood1.TabIndex = 0;
+            btnFastFood1.UseVisualStyleBackColor = true;
+            btnFastFood1.Click += btnFastFood1_Click;
             // 
-            // btnTatlilar
+            // btnTatlilar5
             // 
-            btnTatlilar.BackgroundImage = (Image)resources.GetObject("btnTatlilar.BackgroundImage");
-            btnTatlilar.BackgroundImageLayout = ImageLayout.Stretch;
-            btnTatlilar.Cursor = Cursors.Hand;
-            btnTatlilar.FlatStyle = FlatStyle.Popup;
-            btnTatlilar.Location = new Point(6, 81);
-            btnTatlilar.Name = "btnTatlilar";
-            btnTatlilar.Size = new Size(109, 53);
-            btnTatlilar.TabIndex = 0;
-            btnTatlilar.UseVisualStyleBackColor = true;
+            btnTatlilar5.BackgroundImage = (Image)resources.GetObject("btnTatlilar5.BackgroundImage");
+            btnTatlilar5.BackgroundImageLayout = ImageLayout.Stretch;
+            btnTatlilar5.Cursor = Cursors.Hand;
+            btnTatlilar5.FlatStyle = FlatStyle.Popup;
+            btnTatlilar5.Location = new Point(6, 81);
+            btnTatlilar5.Name = "btnTatlilar5";
+            btnTatlilar5.Size = new Size(109, 53);
+            btnTatlilar5.TabIndex = 0;
+            btnTatlilar5.UseVisualStyleBackColor = true;
+            btnTatlilar5.Click += btnTatlilar5_Click;
             // 
             // groupBox2
             // 
@@ -210,22 +223,24 @@
             groupBox2.Controls.Add(lvMenu);
             groupBox2.Location = new Point(244, 38);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(266, 194);
+            groupBox2.Size = new Size(384, 194);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             groupBox2.Text = "Menü";
             // 
             // lvMenu
             // 
+            lvMenu.AccessibleName = "lvlMenü";
             lvMenu.Columns.AddRange(new ColumnHeader[] { columnHeader1, columnHeader2, columnHeader3 });
+            lvMenu.FullRowSelect = true;
             lvMenu.GridLines = true;
             lvMenu.Location = new Point(6, 22);
             lvMenu.Name = "lvMenu";
-            lvMenu.Size = new Size(254, 164);
+            lvMenu.Size = new Size(372, 164);
             lvMenu.TabIndex = 0;
             lvMenu.UseCompatibleStateImageBehavior = false;
             lvMenu.View = View.Details;
-            lvMenu.SelectedIndexChanged += listView1_SelectedIndexChanged;
+            lvMenu.DoubleClick += lvMenu_DoubleClick;
             // 
             // columnHeader1
             // 
@@ -245,18 +260,18 @@
             groupBox3.Controls.Add(lvSiparisler);
             groupBox3.Location = new Point(244, 237);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(369, 194);
+            groupBox3.Size = new Size(384, 194);
             groupBox3.TabIndex = 3;
             groupBox3.TabStop = false;
-            groupBox3.Text = "Menü";
+            groupBox3.Text = "Siparişler";
             // 
             // lvSiparisler
             // 
-            lvSiparisler.Columns.AddRange(new ColumnHeader[] { columnHeader7, columnHeader8, columnHeader9, columnHeader4, columnHeader5, columnHeader6 });
+            lvSiparisler.Columns.AddRange(new ColumnHeader[] { columnHeader7, columnHeader8, columnHeader4, columnHeader9, columnHeader5, columnHeader6 });
             lvSiparisler.GridLines = true;
             lvSiparisler.Location = new Point(6, 22);
             lvSiparisler.Name = "lvSiparisler";
-            lvSiparisler.Size = new Size(356, 166);
+            lvSiparisler.Size = new Size(372, 166);
             lvSiparisler.TabIndex = 0;
             lvSiparisler.UseCompatibleStateImageBehavior = false;
             lvSiparisler.View = View.Details;
@@ -269,13 +284,13 @@
             // 
             columnHeader8.Text = "Ürün Adet";
             // 
-            // columnHeader9
-            // 
-            columnHeader9.Text = "Ürün Fiyat";
-            // 
             // columnHeader4
             // 
             columnHeader4.Text = "ÜrünId";
+            // 
+            // columnHeader9
+            // 
+            columnHeader9.Text = "Ürün Fiyat";
             // 
             // columnHeader5
             // 
@@ -481,6 +496,7 @@
             btnSiparis.Size = new Size(76, 41);
             btnSiparis.TabIndex = 0;
             btnSiparis.UseVisualStyleBackColor = true;
+            btnSiparis.Click += btnSiparis_Click;
             // 
             // button1
             // 
@@ -494,6 +510,37 @@
             button1.TabIndex = 0;
             button1.UseVisualStyleBackColor = true;
             // 
+            // lvYeniEklenenler
+            // 
+            lvYeniEklenenler.Columns.AddRange(new ColumnHeader[] { ColumnHeader10, columnHeader11, columnHeader12, columnHeader13, columnHeader14 });
+            lvYeniEklenenler.Location = new Point(0, 298);
+            lvYeniEklenenler.Name = "lvYeniEklenenler";
+            lvYeniEklenenler.Size = new Size(244, 97);
+            lvYeniEklenenler.TabIndex = 7;
+            lvYeniEklenenler.UseCompatibleStateImageBehavior = false;
+            lvYeniEklenenler.View = View.Details;
+            lvYeniEklenenler.SelectedIndexChanged += listView1_SelectedIndexChanged;
+            // 
+            // ColumnHeader10
+            // 
+            ColumnHeader10.Text = "AdisyonId";
+            // 
+            // columnHeader11
+            // 
+            columnHeader11.Text = "UrunId";
+            // 
+            // columnHeader12
+            // 
+            columnHeader12.Text = "Adet";
+            // 
+            // columnHeader13
+            // 
+            columnHeader13.Text = "MasaId";
+            // 
+            // columnHeader14
+            // 
+            columnHeader14.Text = "silinenId";
+            // 
             // frmSiparis
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -501,6 +548,7 @@
             BackgroundImage = Properties.Resources.arkaplan1;
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(800, 450);
+            Controls.Add(lvYeniEklenenler);
             Controls.Add(btnGeridon);
             Controls.Add(btnCikis);
             Controls.Add(btn0);
@@ -539,15 +587,15 @@
         #endregion
 
         private Label lblMasaNo;
-        private Button btnAnaYemek1;
+        private Button btnAnaYemek3;
         private GroupBox groupBox1;
         private Button btnAraSicak2;
-        private Button btnCorba;
-        private Button btnSalata;
-        private Button btnİcecekler;
-        private Button btnMakarana;
-        private Button btnFastFood;
-        private Button btnTatlilar;
+        private Button btnCorba8;
+        private Button btnSalata7;
+        private Button btnİcecekler4;
+        private Button btnMakarana6;
+        private Button btnFastFood1;
+        private Button btnTatlilar5;
         private GroupBox groupBox2;
         private ListView lvMenu;
         private ColumnHeader columnHeader1;
@@ -580,5 +628,11 @@
         private Button btnOdeme;
         private Button btnSiparis;
         private Button button1;
+        private ListView lvYeniEklenenler;
+        private ColumnHeader ColumnHeader10;
+        private ColumnHeader columnHeader11;
+        private ColumnHeader columnHeader12;
+        private ColumnHeader columnHeader13;
+        private ColumnHeader columnHeader14;
     }
 }

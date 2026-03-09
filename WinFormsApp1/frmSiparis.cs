@@ -21,11 +21,6 @@ namespace WinFormsApp1
 
         }
 
-        private void listView1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void btn5_Click(object sender, EventArgs e)
         {
 
@@ -78,7 +73,7 @@ namespace WinFormsApp1
 
         }
 
-
+        static int tableId; int AdditionId;
         private void frmSiparis_Load(object sender, EventArgs e)
         {
             lblMasaNo.Text = cGenel._ButtonValue;
@@ -128,11 +123,126 @@ namespace WinFormsApp1
 
 
         cUrunCesitleri Uc = new cUrunCesitleri();
-        private void btnAnaYemek_Click(object sender, EventArgs e)
+        private void btnAnaYemek3_Click(object sender, EventArgs e)
         {
-            
-            Uc.getByProductTypes(lvMenu, btnAnaYemek1);
 
+            Uc.getByProductTypes(lvMenu, btnAnaYemek3);
+
+        }
+
+        private void btnİcecekler4_Click(object sender, EventArgs e)
+        {
+
+            Uc.getByProductTypes(lvMenu, btnİcecekler4);
+        }
+
+        private void btnTatlilar5_Click(object sender, EventArgs e)
+        {
+            Uc.getByProductTypes(lvMenu, btnTatlilar5);
+        }
+
+        private void btnSalata7_Click(object sender, EventArgs e)
+        {
+            Uc.getByProductTypes(lvMenu, btnSalata7);
+        }
+
+        private void btnFastFood1_Click(object sender, EventArgs e)
+        {
+            Uc.getByProductTypes(lvMenu, btnFastFood1);
+        }
+
+        private void btnCorba8_Click(object sender, EventArgs e)
+        {
+            Uc.getByProductTypes(lvMenu, btnCorba8);
+        }
+
+        private void btnMakarana6_Click(object sender, EventArgs e)
+        {
+            Uc.getByProductTypes(lvMenu, btnMakarana6);
+        }
+
+        private void btnAraSicak2_Click(object sender, EventArgs e)
+        {
+            Uc.getByProductTypes(lvMenu, btnAraSicak2);
+        }
+
+        int sayac = 0;
+        int sayac2 = 0;
+
+
+        private void lvMenu_DoubleClick(object sender, EventArgs e)
+        {
+            if (txtAdet.Text == "")
+            {
+                txtAdet.Text = "1";
+            }
+
+            if (lvMenu.Items.Count > 0)
+            {
+                sayac = lvSiparisler.Items.Count;
+                lvSiparisler.Items.Add(lvMenu.SelectedItems[0].Text);
+                lvSiparisler.Items[sayac].SubItems.Add(txtAdet.Text);
+                lvSiparisler.Items[sayac].SubItems.Add(lvMenu.SelectedItems[0].SubItems[2].Text);
+                lvSiparisler.Items[sayac].SubItems.Add((Convert.ToDecimal(lvMenu.SelectedItems[0].SubItems[1].Text) * Convert.ToDecimal(txtAdet.Text)).ToString());
+                lvSiparisler.Items[sayac].SubItems.Add("0");
+                sayac2 = lvYeniEklenenler.Items.Count;
+                lvSiparisler.Items[sayac].SubItems.Add(sayac.ToString());
+
+                lvYeniEklenenler.Items.Add(AdditionId.ToString());
+                lvYeniEklenenler.Items[sayac2].SubItems.Add(lvMenu.SelectedItems[0].SubItems[2].Text);
+                lvYeniEklenenler.Items[sayac2].SubItems.Add(txtAdet.Text);
+                lvYeniEklenenler.Items[sayac2].SubItems.Add(tableId.ToString());
+                lvYeniEklenenler.Items[sayac2].SubItems.Add(sayac2.ToString());
+
+                sayac2++;
+                txtAdet.Text = "";
+            }
+        }
+
+        private void listView1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnSiparis_Click(object sender, EventArgs e)
+        {
+            /*
+              1 - Masa boş
+              2 - Masa Dolu
+              3 - Masa Rezerve
+            */
+
+            cMasalar masa = new cMasalar();
+            frmMasalar ms = new frmMasalar();
+            cAdisyon newAddition = new cAdisyon();
+            cSiparis saveOrder = new cSiparis();
+            tableId= masa.TableGetbyNumber(cGenel._ButtonName);
+            bool sonuc = false;
+
+            if (masa.TableGetbyState(tableId, 1) == true)
+            {
+                newAddition.ServisTurNo = 1;
+                newAddition.PersonelId = 1;
+                newAddition.MasaId = tableId;
+                newAddition.Tarih = DateTime.Now;
+                sonuc = newAddition.setByAdditionNew(newAddition);
+                masa.setChangeTableState(cGenel._ButtonName, 2);
+
+                if (lvSiparisler.Items.Count > 0)
+                {
+                    for (int i = 0; i < lvSiparisler.Items.Count; i++)
+                    {
+                        saveOrder.MasaId = tableId;
+                        saveOrder.UrunId = Convert.ToInt32(lvSiparisler.Items[i].SubItems[2].Text);
+                        saveOrder.AdisyonID = newAddition.getByAddition(tableId);
+                        saveOrder.Adet = Convert.ToInt32(lvSiparisler.Items[i].SubItems[1].Text);
+                        bool sonuc1 = false;
+                        sonuc1=saveOrder.setSaveOrder(saveOrder);
+                    }
+                    this.Close();
+                    ms.Show();
+                }
+            }
         }
     }
 }

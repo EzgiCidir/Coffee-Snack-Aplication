@@ -319,6 +319,8 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.PeachPuff;
+            BackgroundImage = Properties.Resources.arkaplan1;
+            BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(800, 450);
             Controls.Add(button4);
             Controls.Add(button3);
@@ -340,6 +342,7 @@
             Controls.Add(btnMasa2);
             Controls.Add(btnMasa6);
             Controls.Add(btnMasa1);
+            DoubleBuffered = true;
             FormBorderStyle = FormBorderStyle.None;
             Name = "frmMasalar";
             StartPosition = FormStartPosition.CenterScreen;

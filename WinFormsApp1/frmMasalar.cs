@@ -76,11 +76,12 @@ namespace WinFormsApp1
         }
 
         private void btnMasa4_Click(object sender, EventArgs e)
-        {
+         {
             frmSiparis frm = new frmSiparis();
             int uzunluk = btnMasa4.Text.Length;
 
             cGenel._ButtonValue = btnMasa4.Text.Substring(uzunluk - 6, 6);
+            //cGenel._ButtonValue = btnMasa4.Text.Substring(btnMasa4.Text.LastIndexOf(' ') + 1);
             cGenel._ButtonName = btnMasa4.Name;
             this.Close();
             frm.ShowDialog();
