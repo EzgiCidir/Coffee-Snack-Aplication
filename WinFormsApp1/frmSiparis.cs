@@ -1,11 +1,15 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Numerics;
 using System.Text;
 using System.Windows.Forms;
+using WinFormsApp1;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ToolTip;
 
 namespace WinFormsApp1
 {
@@ -89,8 +93,6 @@ namespace WinFormsApp1
 
 
             }
-
-
 
 
 
@@ -186,7 +188,7 @@ namespace WinFormsApp1
                 lvSiparisler.Items[sayac].SubItems.Add((Convert.ToDecimal(lvMenu.SelectedItems[0].SubItems[1].Text) * Convert.ToDecimal(txtAdet.Text)).ToString());
                 lvSiparisler.Items[sayac].SubItems.Add("0");
                 sayac2 = lvYeniEklenenler.Items.Count;
-                lvSiparisler.Items[sayac].SubItems.Add(sayac.ToString());
+                lvSiparisler.Items[sayac].SubItems.Add(sayac2.ToString());
 
                 lvYeniEklenenler.Items.Add(AdditionId.ToString());
                 lvYeniEklenenler.Items[sayac2].SubItems.Add(lvMenu.SelectedItems[0].SubItems[2].Text);
@@ -203,20 +205,26 @@ namespace WinFormsApp1
         {
 
         }
+        private void lvSiparisler_SelectedIndexChanged(object sender, EventArgs e)
+        {
 
+        }
+
+        ArrayList silinenler = new ArrayList();
         private void btnSiparis_Click(object sender, EventArgs e)
         {
             /*
               1 - Masa boş
               2 - Masa Dolu
               3 - Masa Rezerve
+              3 - Dolu rezerve
             */
 
             cMasalar masa = new cMasalar();
             frmMasalar ms = new frmMasalar();
             cAdisyon newAddition = new cAdisyon();
             cSiparis saveOrder = new cSiparis();
-            tableId= masa.TableGetbyNumber(cGenel._ButtonName);
+            tableId = masa.TableGetbyNumber(cGenel._ButtonName);
             bool sonuc = false;
 
             if (masa.TableGetbyState(tableId, 1) == true)
@@ -237,12 +245,105 @@ namespace WinFormsApp1
                         saveOrder.AdisyonID = newAddition.getByAddition(tableId);
                         saveOrder.Adet = Convert.ToInt32(lvSiparisler.Items[i].SubItems[1].Text);
                         bool sonuc1 = false;
-                        sonuc1=saveOrder.setSaveOrder(saveOrder);
+                        sonuc1 = saveOrder.setSaveOrder(saveOrder);
                     }
                     this.Close();
                     ms.Show();
                 }
+
+            }
+
+            else if (masa.TableGetbyState(tableId, 2) == true || masa.TableGetbyState(tableId, 4) == true)
+            {
+                if (lvYeniEklenenler.Items.Count > 0)
+                {
+                    for (int i = 0; i < lvYeniEklenenler.Items.Count; i++)
+                    {
+                        saveOrder.MasaId = tableId;
+                        saveOrder.UrunId = Convert.ToInt32(lvYeniEklenenler.Items[i].SubItems[1].Text);
+                        saveOrder.AdisyonID = newAddition.getByAddition(tableId);
+                        saveOrder.Adet = Convert.ToInt32(lvYeniEklenenler.Items[i].SubItems[2].Text);
+                        saveOrder.setSaveOrder(saveOrder);
+                    }
+                }
+                if (silinenler.Count > 0)
+                {
+                    foreach (string item in silinenler)
+                    {
+                        saveOrder.setDeleteOrder(Convert.ToInt32(item));
+                    }
+                }
+
+
+                this.Close();
+                ms.Show();
+            }
+
+            else if (masa.TableGetbyState(tableId, 3) == true)
+            {
+                newAddition.ServisTurNo = 1;
+                newAddition.PersonelId = 1;
+                newAddition.MasaId = tableId;
+                newAddition.Tarih = DateTime.Now;
+                sonuc = newAddition.setByAdditionNew(newAddition);
+                masa.setChangeTableState(cGenel._ButtonName, 4);
+
+                if (lvSiparisler.Items.Count > 0)
+                {
+                    for (int i = 0; i < lvSiparisler.Items.Count; i++)
+                    {
+                        saveOrder.MasaId = tableId;
+                        saveOrder.UrunId = Convert.ToInt32(lvSiparisler.Items[i].SubItems[2].Text);
+                        saveOrder.AdisyonID = newAddition.getByAddition(tableId);
+                        saveOrder.Adet = Convert.ToInt32(lvSiparisler.Items[i].SubItems[1].Text);
+                        bool sonuc1 = false;
+                        sonuc1 = saveOrder.setSaveOrder(saveOrder);
+                    }
+                    this.Close();
+                    ms.Show();
+                }
+
+            }
+        }
+
+        private void lvSiparisler_DoubleClick(object sender, EventArgs e)
+        {
+            if (lvSiparisler.Items.Count > 0 && lvSiparisler.SelectedItems.Count > 0)
+            {
+                if (lvSiparisler.SelectedItems[0].SubItems[4].Text != "0")
+                {
+                    cSiparis saveOrder = new cSiparis();
+                    saveOrder.setDeleteOrder(Convert.ToInt32(lvSiparisler.SelectedItems[0].SubItems[4].Text));
+                }
+                else
+                {
+                    for (int i = 0; i < lvYeniEklenenler.Items.Count; i++)
+                    {
+                        if (lvYeniEklenenler.Items[i].SubItems[4].Text == lvSiparisler.SelectedItems[0].SubItems[5].Text)
+                        {
+                            lvYeniEklenenler.Items.RemoveAt(i);
+                            break;
+                        }
+                    }
+                }
+
+                lvSiparisler.Items.RemoveAt(lvSiparisler.SelectedItems[0].Index);
+            }
+        }
+
+        private void txtAra_TextChanged(object sender, EventArgs e)
+        {
+            if (txtAra.Text == "")
+            {
+                txtAra.Text = " ";
+            }
+            else
+            {
+                cUrunCesitleri cu = new cUrunCesitleri();
+                cu.getByProductSearch(lvMenu, Convert.ToInt32(txtAra.Text));
             }
         }
     }
 }
+
+                

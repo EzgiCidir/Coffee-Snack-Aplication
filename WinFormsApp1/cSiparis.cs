@@ -10,63 +10,67 @@ namespace WinFormsApp1
 {
     internal class cSiparis
     {
-       
-            #region fields
-            cGenel gnl = new cGenel();
-            private int _Id;
-            private int _adisyonID;
-            private int _urunId;
-            private int _adet;
-            private int _masaId; 
-            #endregion
 
-            #region properties
-            public int Id
-            {
-                get { return _Id; }
-                set { _Id = value; }
-            }
+        #region fields
+        cGenel gnl = new cGenel();
+        private int _Id;
+        private int _adisyonID;
+        private int _urunId;
+        private int _adet;
+        private int _masaId;
+        #endregion
 
-            public int MasaId
-            {
-                get { return _masaId; }
-                set { _masaId = value; }
-            }
+        #region properties
+        public int Id
+        {
+            get { return _Id; }
+            set { _Id = value; }
+        }
 
-            public int AdisyonID
-            {
-                get { return _adisyonID; }
-                set { _adisyonID = value; }
-            }
+        public int MasaId
+        {
+            get { return _masaId; }
+            set { _masaId = value; }
+        }
 
-            public int UrunId
-            {
-                get { return _urunId; }
-                set { _urunId = value; }
-            }
+        public int AdisyonID
+        {
+            get { return _adisyonID; }
+            set { _adisyonID = value; }
+        }
 
-            public int Adet
-            {
-                get { return _adet; }
-                set { _adet = value; }
-            }
+        public int UrunId
+        {
+            get { return _urunId; }
+            set { _urunId = value; }
+        }
+
+        public int Adet
+        {
+            get { return _adet; }
+            set { _adet = value; }
+        }
         #endregion
 
         //Siparişleri Getir
         public void getByOrder(ListView lv, int AdisyonId)
         {
             SqlConnection con = new SqlConnection(gnl.conString);
-            SqlCommand cmd = new SqlCommand("select URUNAD,FIYAT,satıslar.ID,URUNID,satıslar.ADET from satıslar Inner Join urunler on satıslar.URUNID=Urunler.ID Where ADISYONID=@AdisyonId", con);
+            SqlCommand cmd = new SqlCommand("select URUNAD, FIYAT, satıslar.ID, URUNID, satıslar.ADET from satıslar Inner Join urunler on satıslar.URUNID = urunler.ID Where ADISYONID = @AdisyonId", con);
             SqlDataReader dr = null;
+
             cmd.Parameters.Add("@AdisyonId", SqlDbType.Int).Value = AdisyonId;
+
             try
             {
                 if (con.State == ConnectionState.Closed)
                 {
                     con.Open();
                 }
+
                 dr = cmd.ExecuteReader();
                 int sayac = 0;
+
                 while (dr.Read())
                 {
                     lv.Items.Add(dr["URUNAD"].ToString());
@@ -81,15 +85,23 @@ namespace WinFormsApp1
             catch (SqlException ex)
             {
                 string hata = ex.Message;
+                MessageBox.Show(hata);
             }
             finally
             {
-                dr.Close();
+                if (dr != null)
+                {
+                    dr.Close();
+                }
+
+                if (con.State == ConnectionState.Open)
+                {
+                    con.Close();
+                }
+
                 con.Dispose();
-                con.Close();
             }
         }
-
         //Siparişleri Getir
         public bool setSaveOrder(cSiparis Bilgiler)
         {
@@ -123,7 +135,26 @@ namespace WinFormsApp1
 
             return sonuc;
         }
+    
+        public void setDeleteOrder(int satisId)
+        {
+            SqlConnection con = new SqlConnection(gnl.conString);
+            SqlCommand cmd = new SqlCommand("Delete From dbo.satıslar Where ID=@SatisID", con);
+
+            cmd.Parameters.Add("@SatisID", SqlDbType.Int).Value = satisId;
+
+            if (con.State == ConnectionState.Closed)
+            {
+                con.Open();
+            }
+
+            cmd.ExecuteNonQuery();
+            con.Dispose();
+            con.Close();
+        }
+
+        
     }
-    }
+}
 
 

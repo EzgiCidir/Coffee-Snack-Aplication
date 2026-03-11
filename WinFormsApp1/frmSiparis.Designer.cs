@@ -275,6 +275,7 @@
             lvSiparisler.TabIndex = 0;
             lvSiparisler.UseCompatibleStateImageBehavior = false;
             lvSiparisler.View = View.Details;
+            lvSiparisler.SelectedIndexChanged += lvSiparisler_DoubleClick;
             // 
             // columnHeader7
             // 
@@ -302,10 +303,11 @@
             // 
             // txtAra
             // 
-            txtAra.Location = new Point(278, 12);
+            txtAra.Location = new Point(278, 14);
             txtAra.Name = "txtAra";
             txtAra.Size = new Size(100, 23);
-            txtAra.TabIndex = 4;
+            txtAra.TabIndex = 8;
+            txtAra.TextChanged += txtAra_TextChanged;
             // 
             // label1
             // 
