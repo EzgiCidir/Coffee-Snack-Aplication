@@ -486,6 +486,7 @@
             btnOdeme.Size = new Size(76, 41);
             btnOdeme.TabIndex = 0;
             btnOdeme.UseVisualStyleBackColor = true;
+            btnOdeme.Click += btnOdeme_Click;
             // 
             // btnSiparis
             // 

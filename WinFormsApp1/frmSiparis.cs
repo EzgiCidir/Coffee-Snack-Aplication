@@ -87,7 +87,7 @@ namespace WinFormsApp1
             if (ms.TableGetbyState(tableId, 2) == true || ms.TableGetbyState(tableId, 4) == true)
             {
                 cAdisyon Ad = new cAdisyon();
-                int AdditionId = Ad.getByAddition(tableId);
+                AdditionId = Ad.getByAddition(tableId);
                 cSiparis orders = new cSiparis();
                 orders.getByOrder(lvSiparisler, AdditionId);
 
@@ -230,6 +230,7 @@ namespace WinFormsApp1
             if (masa.TableGetbyState(tableId, 1) == true)
             {
                 newAddition.ServisTurNo = 1;
+               
                 newAddition.PersonelId = 1;
                 newAddition.MasaId = tableId;
                 newAddition.Tarih = DateTime.Now;
@@ -255,6 +256,7 @@ namespace WinFormsApp1
 
             else if (masa.TableGetbyState(tableId, 2) == true || masa.TableGetbyState(tableId, 4) == true)
             {
+                
                 if (lvYeniEklenenler.Items.Count > 0)
                 {
                     for (int i = 0; i < lvYeniEklenenler.Items.Count; i++)
@@ -265,6 +267,7 @@ namespace WinFormsApp1
                         saveOrder.Adet = Convert.ToInt32(lvYeniEklenenler.Items[i].SubItems[2].Text);
                         saveOrder.setSaveOrder(saveOrder);
                     }
+                    
                 }
                 if (silinenler.Count > 0)
                 {
@@ -281,6 +284,7 @@ namespace WinFormsApp1
 
             else if (masa.TableGetbyState(tableId, 3) == true)
             {
+                
                 newAddition.ServisTurNo = 1;
                 newAddition.PersonelId = 1;
                 newAddition.MasaId = tableId;
@@ -342,6 +346,15 @@ namespace WinFormsApp1
                 cUrunCesitleri cu = new cUrunCesitleri();
                 cu.getByProductSearch(lvMenu, Convert.ToInt32(txtAra.Text));
             }
+        }
+
+        private void btnOdeme_Click(object sender, EventArgs e)
+        {
+            cGenel._ServisTurNo = 1;
+            cGenel._AdisyonId = AdditionId.ToString();
+            frmBill frm = new frmBill();
+            this.Close();
+            frm.Show();
         }
     }
 }
