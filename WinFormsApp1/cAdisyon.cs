@@ -94,7 +94,7 @@ namespace WinFormsApp1
         }  //açık olan masanın adisyon numarası
         
 
-    public bool setByAdditionNew(cAdisyon Bilgiler)
+        public bool setByAdditionNew(cAdisyon Bilgiler)
         {
             bool sonuc = false;
 
@@ -127,7 +127,40 @@ namespace WinFormsApp1
 
             return sonuc;
         }
+
+        public void adisyonkapat(int adisyonID, int durum)
+
+        {
+
+            SqlConnection con = new SqlConnection(gnl.conString);
+
+            SqlCommand cmd = new SqlCommand("Update adisyonlar set durum = @durum where ID=@adisyonId", con);
+
+            try
+            {
+                if (con.State == ConnectionState.Closed)
+                {
+                    con.Open();
+                }
+
+                cmd.Parameters.Add("adisyonId", SqlDbType.Int).Value = adisyonID;
+                cmd.Parameters.Add("durum", SqlDbType.Int).Value = durum;
+                cmd.ExecuteNonQuery();
+            }
+            catch (SqlException ex)
+            {
+                string hata = ex.Message;
+                throw;
+            }
+            finally
+            {
+                con.Dispose();
+                con.Close();
+            }
+
+            
         }
+    }
 
     }
 

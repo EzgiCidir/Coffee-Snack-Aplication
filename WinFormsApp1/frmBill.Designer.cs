@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmBill));
             gbIndirim = new GroupBox();
             label1 = new Label();
             txtIndirimTutari = new TextBox();
@@ -61,6 +62,8 @@
             chkIndirim = new CheckBox();
             label2 = new Label();
             lblAdisyonId = new Label();
+            btnHesapOzeti = new Button();
+            btnHesapKapat = new Button();
             gbIndirim.SuspendLayout();
             groupBox2.SuspendLayout();
             groupBox3.SuspendLayout();
@@ -392,6 +395,33 @@
             lblAdisyonId.TabIndex = 11;
             lblAdisyonId.Text = "Id";
             // 
+            // btnHesapOzeti
+            // 
+            btnHesapOzeti.BackColor = SystemColors.ControlLightLight;
+            btnHesapOzeti.BackgroundImage = (Image)resources.GetObject("btnHesapOzeti.BackgroundImage");
+            btnHesapOzeti.BackgroundImageLayout = ImageLayout.Stretch;
+            btnHesapOzeti.Cursor = Cursors.Hand;
+            btnHesapOzeti.FlatStyle = FlatStyle.Popup;
+            btnHesapOzeti.Location = new Point(584, 234);
+            btnHesapOzeti.Name = "btnHesapOzeti";
+            btnHesapOzeti.Size = new Size(150, 62);
+            btnHesapOzeti.TabIndex = 12;
+            btnHesapOzeti.UseVisualStyleBackColor = false;
+            // 
+            // btnHesapKapat
+            // 
+            btnHesapKapat.BackColor = SystemColors.ControlLightLight;
+            btnHesapKapat.BackgroundImage = Properties.Resources.hesap_kapat;
+            btnHesapKapat.BackgroundImageLayout = ImageLayout.Stretch;
+            btnHesapKapat.Cursor = Cursors.Hand;
+            btnHesapKapat.FlatStyle = FlatStyle.Popup;
+            btnHesapKapat.Location = new Point(584, 312);
+            btnHesapKapat.Name = "btnHesapKapat";
+            btnHesapKapat.Size = new Size(150, 62);
+            btnHesapKapat.TabIndex = 12;
+            btnHesapKapat.UseVisualStyleBackColor = false;
+            btnHesapKapat.Click += btnHesapKapat_Click;
+            // 
             // frmBill
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -399,6 +429,8 @@
             BackgroundImage = Properties.Resources.arkaplan2;
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnHesapKapat);
+            Controls.Add(btnHesapOzeti);
             Controls.Add(lblAdisyonId);
             Controls.Add(label2);
             Controls.Add(btnGeridon);
@@ -463,5 +495,7 @@
         private Label label11;
         private Label lblKdvv;
         private Label lblIndirim;
+        private Button btnHesapOzeti;
+        private Button btnHesapKapat;
     }
 }
