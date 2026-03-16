@@ -64,6 +64,8 @@
             lblAdisyonId = new Label();
             btnHesapOzeti = new Button();
             btnHesapKapat = new Button();
+            printDocument1 = new System.Drawing.Printing.PrintDocument();
+            printPreviewDialog1 = new PrintPreviewDialog();
             gbIndirim.SuspendLayout();
             groupBox2.SuspendLayout();
             groupBox3.SuspendLayout();
@@ -407,6 +409,7 @@
             btnHesapOzeti.Size = new Size(150, 62);
             btnHesapOzeti.TabIndex = 12;
             btnHesapOzeti.UseVisualStyleBackColor = false;
+            btnHesapOzeti.Click += btnHesapOzeti_Click;
             // 
             // btnHesapKapat
             // 
@@ -421,6 +424,21 @@
             btnHesapKapat.TabIndex = 12;
             btnHesapKapat.UseVisualStyleBackColor = false;
             btnHesapKapat.Click += btnHesapKapat_Click;
+            // 
+            // printDocument1
+            // 
+            printDocument1.PrintPage += printDocument1_PrintPage_1;
+            // 
+            // printPreviewDialog1
+            // 
+            printPreviewDialog1.AutoScrollMargin = new Size(0, 0);
+            printPreviewDialog1.AutoScrollMinSize = new Size(0, 0);
+            printPreviewDialog1.ClientSize = new Size(400, 300);
+            printPreviewDialog1.Document = printDocument1;
+            printPreviewDialog1.Enabled = true;
+            printPreviewDialog1.Icon = (Icon)resources.GetObject("printPreviewDialog1.Icon");
+            printPreviewDialog1.Name = "printPreviewDialog1";
+            printPreviewDialog1.Visible = false;
             // 
             // frmBill
             // 
@@ -497,5 +515,7 @@
         private Label lblIndirim;
         private Button btnHesapOzeti;
         private Button btnHesapKapat;
+        private System.Drawing.Printing.PrintDocument printDocument1;
+        private PrintPreviewDialog printPreviewDialog1;
     }
 }

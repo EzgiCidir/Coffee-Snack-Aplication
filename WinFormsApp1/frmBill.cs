@@ -212,7 +212,7 @@ namespace WinFormsApp1
                 odeme.AdisyonID = Convert.ToInt32(lblAdisyonId.Text);
                 odeme.odemeTurId = odemeTurId;
                 odeme.MusteriId = musteriId;
-                odeme.AraToplam =Convert.ToDecimal(lblOdenecek.Text);
+                odeme.AraToplam = Convert.ToDecimal(lblOdenecek.Text);
                 odeme.KdvTutari = Convert.ToDecimal(lblKdv.Text);
                 odeme.GenelToplam = Convert.ToDecimal(lblToplamTutar.Text);
                 odeme.Indirim = Convert.ToDecimal(lblIndirim.Text);
@@ -221,7 +221,7 @@ namespace WinFormsApp1
                 if (result)
                 {
                     MessageBox.Show("Hesap kapatıldı.");
-                    masalar.setChangeTableState(Convert.ToString(masaid),1);
+                    masalar.setChangeTableState(Convert.ToString(masaid), 1);
 
                     cRezervasyon c = new cRezervasyon();
                     c.rezervationclose(Convert.ToInt32(lblAdisyonId.Text));
@@ -239,9 +239,42 @@ namespace WinFormsApp1
                 {
                     MessageBox.Show("Hesap kapatılırken bir hata oluştu! Lütfen yetkililere bildirin!!!!!");
 
-
                 }
             }
+        }
+
+        private void btnHesapOzeti_Click(object sender, EventArgs e)
+        {
+            printPreviewDialog1.ShowDialog();
+        }
+        Font Baslik = new Font("Verdana", 15, FontStyle.Bold);
+        Font altBaslik = new Font("Verdana", 12, FontStyle.Regular);
+        Font icerik = new Font("Verdana", 10);
+        SolidBrush sb = new SolidBrush(Color.Black);
+
+
+        private void printDocument1_PrintPage_1(object sender, System.Drawing.Printing.PrintPageEventArgs e)
+        {
+            StringFormat st = new StringFormat();
+            st.Alignment = StringAlignment.Near;
+            e.Graphics.DrawString("Ezgi Coffee&Snack", Baslik, sb, 350, 100, st);
+
+            e.Graphics.DrawString("----------------------------", altBaslik, sb, 350, 120, st);
+            e.Graphics.DrawString("Ürün Adı                    Adet           Fiyat", altBaslik, sb, 150, 250, st);
+            e.Graphics.DrawString("--------------------------------------------------------------", altBaslik, sb, 150, 280, st);
+
+            for (int i = 0; i < lvUrunler.Items.Count; i++)
+            {
+                e.Graphics.DrawString(lvUrunler.Items[i].SubItems[0].Text, icerik, sb, 150, 300 + i * 30, st);
+                e.Graphics.DrawString(lvUrunler.Items[i].SubItems[1].Text, icerik, sb, 350, 300 + i * 30, st);
+                e.Graphics.DrawString(lvUrunler.Items[i].SubItems[3].Text, icerik, sb, 420, 300 + i * 30, st);
+            }
+
+            e.Graphics.DrawString("--------------------------------------------------------------", altBaslik, sb, 150, 300 + 30 * lvUrunler.Items.Count, st);
+            e.Graphics.DrawString("İndirim Tutarı   :--------------" + lblIndirim.Text + " TL", altBaslik, sb, 250, 300 + 30 * (lvUrunler.Items.Count + 1), st);
+            e.Graphics.DrawString("KDV Tutarı       :--------------" + lblKdv.Text + " TL", altBaslik, sb, 250, 300 + 30 * (lvUrunler.Items.Count + 2), st);
+            e.Graphics.DrawString("Toplam Tutar     :--------------" + lblToplamTutar.Text + " TL", altBaslik, sb, 250, 300 + 30 * (lvUrunler.Items.Count + 3), st);
+            e.Graphics.DrawString("Ödediğiniz Tutar :--------------" + lblOdenecek.Text + " TL", altBaslik, sb, 250, 300 + 30 * (lvUrunler.Items.Count + 4), st);
         }
     }
 }
